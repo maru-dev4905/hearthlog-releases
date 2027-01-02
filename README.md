@@ -71,7 +71,7 @@ M1부터 나온 애플 칩 맥에서 돼요. 인텔 맥에서는 안 돼요.
 Windows는 PowerShell, 맥은 터미널에서 아래 명령을 돌리고, 나온 값을 같은 버전의 `latest.json`(맥은 `latest-mac.json`)에 있는 `sha512`와 견줘요. 대문자와 소문자는 달라도 괜찮아요.
 
 ```powershell
-Get-FileHash .\Hearthlog-setup-0.12.0.exe -Algorithm SHA512
+Get-FileHash .\Hearthlog-setup-0.12.1.exe -Algorithm SHA512
 ```
 
 ```bash
