@@ -33,6 +33,7 @@ Claude Code와 Codex가 하는 일을 작은 길드에서 지켜보고,<br>
 | 📚 **서재** | 책 41권, 레슨 1,550개. 내 프로젝트도 배울 수 있어요 |
 | 🔥 **모닥불 집중** | 집중할수록 모닥불이 커지는 타이머예요 |
 | 🏃 **운동 기록** | 달린 거리만큼 길이 열리고, 운동한 만큼 거인이 깨어나요 |
+| 📅 **일주일 돌아보기** | 한 주 동안 한 일, 막힌 질문, 다음에 볼 질문을 한 장으로 봐요 |
 | 👑 **꾸미기** | 옷 238가지, 소품과 가구 158가지. 공부해서 번 골드로 사요 |
 
 ## 설치
@@ -54,7 +55,7 @@ Claude Code와 Codex가 하는 일을 작은 길드에서 지켜보고,<br>
 PowerShell에서 아래 명령을 돌리고, 나온 값을 같은 버전의 `latest.json`에 있는 `sha512`와 견줘요. 대문자와 소문자는 달라도 괜찮아요.
 
 ```powershell
-Get-FileHash .\Hearthlog-setup-0.10.0.exe -Algorithm SHA512
+Get-FileHash .\Hearthlog-setup-0.12.0.exe -Algorithm SHA512
 ```
 
 </details>
@@ -78,9 +79,9 @@ Get-FileHash .\Hearthlog-setup-0.10.0.exe -Algorithm SHA512
 
 **연결하기**
 
-1. **작업 → AI CLI 연결**에서 쓰는 CLI의 **연결**을 눌러요.
+1. **작업 → AI CLI 연결**에서 쓰는 CLI의 **연결**을 눌러요. Orca를 쓰면 맨 위 **Orca** 줄을 눌러요.
 2. 켜 둔 CLI 창은 껐다 켜요. Codex는 `/hooks`를 열어 hearthlog 줄을 한 번 허락해요.
-3. 평소처럼 CLI에서 일을 시켜요.
+3. 평소처럼 CLI에서 일을 시켜요. AI가 답을 기다리거나 오래 걸린 일을 끝내면 Windows 알림으로 알려 줘요.
 
 <p align="center"><img src="images/connect.png" width="520" alt="AI CLI마다 연결 버튼이 있는 창"></p>
 
@@ -137,6 +138,12 @@ CS 기초부터 프론트엔드, 백엔드, 인프라, AI까지 **41권**이 있
 | 러닝 탐험 | 거인 단련장 |
 |---|---|
 | <img src="images/running.png" alt="구름 위 등대까지 이어진 러닝 길"> | <img src="images/giant.png" alt="바위 거인이 깨어나는 단련장"> |
+
+### 📅 일주일 돌아보기
+
+**기록 → 일주일**에서 요일마다 한 일과 막힌 질문, AI가 한 일을 봐요. 다음에 볼 질문도 세 개 골라 줘요. 일요일과 월요일에는 위쪽에 **한 주 돌아보기** 단추가 떠요.
+
+<img src="images/week.png" alt="요일마다 한 공부와 운동, 다음에 볼 질문, AI가 한 일이 있는 화면">
 
 ### 👑 길드원과 길드 꾸미기
 
@@ -203,7 +210,7 @@ ollama pull gemma4:e4b-it-qat   # 약 6GB
 <details>
 <summary><b>Orca에서 켠 AI도 보이나요?</b></summary>
 
-Orca가 켠 Claude Code와 Codex의 설정도 함께 연결해요. 목록에 "Orca 계정 1개 포함"처럼 나와요. 다만 Orca 창에서 시킨 일이 뜨는 것까지는 아직 직접 확인하지 못했어요.
+네. 연결 화면 맨 위의 **Orca** 줄에서 그 안의 Claude Code와 Codex를 한 번에 연결해요. 다만 Orca 창에서 시킨 일이 뜨는 것까지는 아직 직접 확인하지 못했어요.
 </details>
 
 <details>
