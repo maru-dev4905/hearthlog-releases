@@ -7,10 +7,11 @@
 **AI가 일하는 모습은 픽셀 길드로, 취업 준비는 모험으로.**
 
 Claude Code와 Codex가 하는 일을 작은 길드에서 지켜보고,<br>
-기다리는 동안 면접, 개발 용어, CS를 공부하는 Windows 앱이에요.
+기다리는 동안 면접, 개발 용어, CS를 공부하는 Windows와 Mac 앱이에요.
 
 [![최신 버전](https://img.shields.io/github/v/release/maru-dev4905/hearthlog-releases?label=%EC%B5%9C%EC%8B%A0%20%EB%B2%84%EC%A0%84&color=e07b3a)](https://github.com/maru-dev4905/hearthlog-releases/releases/latest)
 ![Windows 11](https://img.shields.io/badge/Windows%2011-x64-4a7c9c)
+![macOS 13 이상](https://img.shields.io/badge/macOS%2013%2B-Apple%20Silicon-4a7c9c)
 ![한국어](https://img.shields.io/badge/%EC%96%B8%EC%96%B4-%ED%95%9C%EA%B5%AD%EC%96%B4-5f7f4a)
 
 ### [⬇ 내려받기](https://github.com/maru-dev4905/hearthlog-releases/releases/latest)
@@ -38,13 +39,28 @@ Claude Code와 Codex가 하는 일을 작은 길드에서 지켜보고,<br>
 
 ## 설치
 
+### Windows
+
 1. [최신 버전 페이지](https://github.com/maru-dev4905/hearthlog-releases/releases/latest)에서 `Hearthlog-setup-버전.exe`를 받아요.
 2. 받은 파일을 열고 설치할 폴더를 골라요.
 3. Windows가 "PC를 보호했습니다"라고 막으면 **추가 정보 → 실행**을 눌러요. 아직 코드 서명을 하지 않은 앱이라 나오는 화면이에요. 이 페이지에서 받은 파일일 때만 눌러 주세요.
 
+### Mac
+
+M1부터 나온 애플 칩 맥에서 돼요. 인텔 맥에서는 안 돼요.
+
+1. [최신 버전 페이지](https://github.com/maru-dev4905/hearthlog-releases/releases/latest)에서 `Hearthlog-mac-버전.dmg`를 받아요.
+2. 받은 파일을 열고 **Hearthlog**를 **응용 프로그램** 폴더로 끌어 놓아요.
+3. Hearthlog를 한 번 열면 맥이 막아요. 애플에 돈을 내고 확인받은 앱이 아니라서 나오는 화면이에요. 이 페이지에서 받은 파일일 때만 이어서 해 주세요.
+4. **시스템 설정 → 개인정보 보호 및 보안**에서 아래쪽 **보안**으로 내려가 **그래도 열기**를 눌러요. 이 단추는 앱을 열려고 한 뒤 1시간쯤만 보여요. ([Apple 안내](https://support.apple.com/ko-kr/guide/mac-help/mh40616/mac))
+
+> 맥용은 이번에 처음 나왔어요. GitHub의 맥에서 자동 시험으로만 확인했고, 사람이 쓰는 맥에서 마이크, 알림, API 키 저장은 아직 확인하지 못했어요. 이상한 점이 있으면 [이슈](https://github.com/maru-dev4905/hearthlog-releases/issues)에 알려 주세요.
+
+### 필요한 것
+
 | 필요한 것 | 내용 |
 |---|---|
-| 운영 체제 | Windows 11, 64비트 |
+| 운영 체제 | Windows 11 64비트, 또는 macOS 13 이상(애플 칩) |
 | 빈 공간 | 약 600MB |
 | Git | 저장소 화면을 쓸 때만 |
 | API 키 | 없어도 돼요 |
@@ -52,10 +68,14 @@ Claude Code와 Codex가 하는 일을 작은 길드에서 지켜보고,<br>
 <details>
 <summary>받은 파일이 원본과 같은지 확인하기</summary>
 
-PowerShell에서 아래 명령을 돌리고, 나온 값을 같은 버전의 `latest.json`에 있는 `sha512`와 견줘요. 대문자와 소문자는 달라도 괜찮아요.
+Windows는 PowerShell, 맥은 터미널에서 아래 명령을 돌리고, 나온 값을 같은 버전의 `latest.json`(맥은 `latest-mac.json`)에 있는 `sha512`와 견줘요. 대문자와 소문자는 달라도 괜찮아요.
 
 ```powershell
 Get-FileHash .\Hearthlog-setup-0.12.0.exe -Algorithm SHA512
+```
+
+```bash
+shasum -a 512 Hearthlog-mac-0.12.0.dmg
 ```
 
 </details>
@@ -81,7 +101,7 @@ Get-FileHash .\Hearthlog-setup-0.12.0.exe -Algorithm SHA512
 
 1. **작업 → AI CLI 연결**에서 쓰는 CLI의 **연결**을 눌러요. Orca를 쓰면 맨 위 **Orca** 줄을 눌러요.
 2. 켜 둔 CLI 창은 껐다 켜요. Codex는 `/hooks`를 열어 hearthlog 줄을 한 번 허락해요.
-3. 평소처럼 CLI에서 일을 시켜요. AI가 답을 기다리거나 오래 걸린 일을 끝내면 Windows 알림으로 알려 줘요.
+3. 평소처럼 CLI에서 일을 시켜요. AI가 답을 기다리거나 오래 걸린 일을 끝내면 알림으로 알려 줘요.
 
 <p align="center"><img src="images/connect.png" width="520" alt="AI CLI마다 연결 버튼이 있는 창"></p>
 
@@ -155,6 +175,8 @@ CS 기초부터 프론트엔드, 백엔드, 인프라, AI까지 **41권**이 있
 
 ## 단축키
 
+맥에서는 `Ctrl` 대신 `⌘`를 눌러요. 토벌(`Ctrl+H`)과 누르고 말하기(`Ctrl+Shift+Space`)만 그대로예요.
+
 | 화면 | 키 | 화면 | 키 |
 |---|---|---|---|
 | 길드 | `Ctrl+1` | 기록 | `Ctrl+8` |
@@ -186,7 +208,7 @@ ollama pull gemma4:e4b-it-qat   # 약 6GB
 
 ## 내 자료는 어디에 있나요
 
-- 기록은 모두 이 PC의 `%APPDATA%\Hearthlog`에 있어요. 회원 가입도 없고, 사용 기록을 모으지도 않아요.
+- 기록은 모두 이 PC의 `%APPDATA%\Hearthlog`(맥은 `~/Library/Application Support/Hearthlog`)에 있어요. 회원 가입도 없고, 사용 기록을 모으지도 않아요.
 - 이력서와 면접 답변은 Claude API를 골랐을 때만, 질문과 판정에 필요한 만큼 보내요.
 - 말한 소리와 러닝 사진은 이 PC 안에서 읽고 저장하지 않아요.
 - CLI에서 시킨 말, 도구 이름, 파일 이름, 명령은 이 PC에만 적어요. 파일 내용은 적지 않아요.
@@ -195,7 +217,8 @@ ollama pull gemma4:e4b-it-qat   # 약 6GB
 ## 업데이트와 제거
 
 - **업데이트:** 새 버전이 나오면 앱 위쪽에 버튼이 떠요. **설정 → 업데이트**에서 직접 찾을 수도 있어요. 버튼이 잘 안 되면 새 설치 파일을 받아 그 위에 설치하세요. 기록은 그대로 남아요.
-- **제거:** 먼저 **작업 → AI CLI 연결**에서 **끊기**를 누른 다음, Windows 설정에서 앱을 지워요. 기록을 남길지는 그때 물어봐요.
+- **맥의 업데이트:** 앱이 새 파일을 받아 열어 줘요. Hearthlog를 응용 프로그램 폴더로 다시 끌어 놓으면 돼요.
+- **제거:** 먼저 **작업 → AI CLI 연결**에서 **끊기**를 누른 다음, Windows 설정에서 앱을 지워요. 기록을 남길지는 그때 물어봐요. 맥에서는 응용 프로그램 폴더의 Hearthlog를 휴지통에 넣어요. 기록은 위의 폴더에 남아요.
 
 바뀐 것은 [릴리스 페이지](https://github.com/maru-dev4905/hearthlog-releases/releases)에서 볼 수 있어요.
 
@@ -222,7 +245,7 @@ ollama pull gemma4:e4b-it-qat   # 약 6GB
 <details>
 <summary><b>마이크를 쓸 수 없대요</b></summary>
 
-Windows 설정 → 개인 정보 → 마이크에서 데스크톱 앱을 켜 주세요. 말하기는 설정에서 모델(190MB)을 한 번 받아야 해요.
+Windows 설정 → 개인 정보 → 마이크에서 데스크톱 앱을 켜 주세요. 맥에서는 시스템 설정 → 개인정보 보호 및 보안 → 마이크에서 Hearthlog를 켜 주세요. 말하기는 설정에서 모델(190MB)을 한 번 받아야 해요.
 </details>
 
 <details>
@@ -234,7 +257,7 @@ Windows 설정 → 개인 정보 → 마이크에서 데스크톱 앱을 켜 주
 <details>
 <summary><b>Mac이나 Linux에서도 되나요?</b></summary>
 
-지금은 Windows만 돼요.
+Mac은 M1부터 나온 애플 칩에서 돼요. 인텔 맥과 Linux에서는 아직 안 돼요.
 </details>
 
 문제가 생기거나 바라는 것이 있으면 [이슈](https://github.com/maru-dev4905/hearthlog-releases/issues)에 남겨 주세요. API 키나 이력서 같은 개인 정보는 적지 마세요.
